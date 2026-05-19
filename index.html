@@ -1,0 +1,347 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A² Holidays — Where Aspire Meets Adventure</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══════ PAGE: HOME ══════ -->
+<div id="page-home" class="page active">
+  <nav>
+    <div class="nav-logo" onclick="goTo('page-home')">
+      <span class="logo-text">A<sup>2</sup> Holidays</span>
+    </div>
+    <div class="nav-links">
+      <button class="nav-btn" onclick="goTo('page-login')">Sign In</button>
+      <button class="nav-btn primary" onclick="goTo('page-register')">Register</button>
+    </div>
+  </nav>
+
+  <!-- Notification Bar -->
+  <div id="home-notif" class="notif-bar hidden"></div>
+
+  <div class="hero">
+    <div class="hero-logo-wrap">
+      <span class="hero-logo-text">A<sup>2</sup></span>
+    </div>
+    <div class="hero-badge">✦ Discover the world</div>
+    <h1>Your Next <em>Adventure</em><br>Starts Here</h1>
+    <div class="hero-tagline">WHERE ASPIRE MEETS ADVENTURE</div>
+    <p>Handcrafted tour experiences across the globe. Book in minutes, travel in style.</p>
+    <div class="hero-cta">
+      <button class="btn btn-primary" onclick="scrollToForm()">Book a Tour Now</button>
+      <button class="btn btn-outline" onclick="goTo('page-login')">View My Bookings</button>
+    </div>
+  </div>
+
+  <!-- Destinations (no price, no select) -->
+  <div class="destinations">
+    <div class="dest-card" onclick="setDest('Bali, Indonesia')"><div class="emoji">🌴</div><div class="name">Bali</div></div>
+    <div class="dest-card" onclick="setDest('Maldives')"><div class="emoji">🏝</div><div class="name">Maldives</div></div>
+    <div class="dest-card" onclick="setDest('Rajasthan, India')"><div class="emoji">🏰</div><div class="name">Rajasthan</div></div>
+    <div class="dest-card" onclick="setDest('Switzerland')"><div class="emoji">🏔</div><div class="name">Switzerland</div></div>
+    <div class="dest-card" onclick="setDest('Tokyo, Japan')"><div class="emoji">⛩</div><div class="name">Tokyo</div></div>
+    <div class="dest-card" onclick="setDest('New York, USA')"><div class="emoji">🗽</div><div class="name">New York</div></div>
+    <div class="dest-card" onclick="setDest('Dubai, UAE')"><div class="emoji">🌆</div><div class="name">Dubai</div></div>
+    <div class="dest-card" onclick="setDest('Santorini, Greece')"><div class="emoji">🇬🇷</div><div class="name">Santorini</div></div>
+    <div class="dest-card" onclick="setDest('Kerala, India')"><div class="emoji">🌿</div><div class="name">Kerala</div></div>
+  </div>
+
+  <!-- Booking Form -->
+  <div class="section" id="booking-section">
+    <div class="section-title">Book Your Tour</div>
+    <div class="section-sub">Fill in your details and we'll get back to you within 24 hours.</div>
+
+    <div id="booking-success" class="success-banner">
+      <div class="icon">🎉</div>
+      <h3>Booking Submitted!</h3>
+      <p>Your tour request is being reviewed. Our team will contact you shortly.</p>
+    </div>
+
+    <div class="card" id="booking-form-card">
+      <div class="form-group">
+        <label>Full Name *</label>
+        <input type="text" id="b-name" placeholder="e.g. Arjun Sharma" required>
+      </div>
+      <div class="form-group">
+        <label>Phone Number *</label>
+        <input type="tel" id="b-phone" placeholder="+91 98765 43210" required>
+      </div>
+      <div class="form-group">
+        <label>Tour Place *</label>
+        <input type="text" id="b-dest" placeholder="e.g. Bali, Switzerland, Dubai..." required>
+      </div>
+      <div class="form-group">
+        <label>Start Date *</label>
+        <input type="date" id="b-start-date" required>
+      </div>
+      <div class="form-group">
+        <label>End Date *</label>
+        <input type="date" id="b-end-date" required>
+      </div>
+      <div class="form-group">
+        <label>Number of Travelers *</label>
+        <input type="number" id="b-travelers" placeholder="e.g. 2" min="1" required>
+      </div>
+      <div class="form-group">
+        <label>Special Requests / Notes</label>
+        <textarea id="b-notes" placeholder="Any special requirements, dietary needs, accessibility needs..."></textarea>
+      </div>
+      <button class="btn-submit" onclick="submitBooking()">🚀 Submit Booking Request</button>
+    </div>
+  </div>
+
+  <footer><strong>A² Holidays</strong> — © 2025. Where Aspire Meets Adventure.</footer>
+</div>
+
+<!-- ══════ PAGE: LOGIN ══════ -->
+<div id="page-login" class="page">
+  <div class="login-page">
+    <div class="login-box">
+      <div class="login-logo">
+        <span class="login-logo-text">A<sup>2</sup> Holidays</span>
+        <p>Sign in to manage your bookings</p>
+      </div>
+
+      <div class="login-tabs">
+        <button class="login-tab active" onclick="switchTab('user')">User Login</button>
+        <button class="login-tab" onclick="switchTab('admin')">Admin Login</button>
+      </div>
+
+      <div id="admin-hint" class="admin-hint">
+        🔐 Admin: <strong>admin@wanderlust.com</strong> / <strong>admin123</strong>
+      </div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="login-email" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="••••••••">
+      </div>
+      <div id="login-error" class="error-msg">Invalid credentials. Please try again.</div>
+      <button class="btn-submit" onclick="handleLogin()" style="margin-top:1rem;">Sign In →</button>
+
+      <div class="login-footer">
+        Don't have an account? <a onclick="goTo('page-register')">Create Account</a>
+      </div>
+      <div class="login-footer" style="margin-top:0.5rem;">
+        <a onclick="goTo('page-home')">← Back to Home</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ PAGE: REGISTER ══════ -->
+<div id="page-register" class="page">
+  <div class="login-page">
+    <div class="login-box" style="max-width:480px;">
+      <div class="login-logo">
+        <span class="login-logo-text">A<sup>2</sup> Holidays</span>
+        <p>Create your account</p>
+      </div>
+
+      <div id="register-notif" class="notif-bar hidden" style="border-radius:10px; margin-bottom:1rem; padding:0.6rem 1rem;"></div>
+
+      <div class="two-col">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="reg-name" placeholder="Your full name">
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="reg-phone" placeholder="+91 98765 43210">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address *</label>
+        <input type="email" id="reg-email" placeholder="you@example.com">
+      </div>
+      <div class="two-col">
+        <div class="form-group">
+          <label>Password *</label>
+          <input type="password" id="reg-password" placeholder="Min 6 characters">
+        </div>
+        <div class="form-group">
+          <label>Confirm Password *</label>
+          <input type="password" id="reg-confirm" placeholder="Repeat password">
+        </div>
+      </div>
+      <div id="register-error" class="error-msg"></div>
+      <button class="btn-submit" onclick="handleRegister()">Create Account →</button>
+
+      <div class="login-footer" style="margin-top:1rem;">
+        Already have an account? <a onclick="goTo('page-login')">Sign In</a>
+      </div>
+      <div class="login-footer" style="margin-top:0.5rem;">
+        <a onclick="goTo('page-home')">← Back to Home</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ PAGE: USER DASHBOARD ══════ -->
+<div id="page-user" class="page">
+  <nav>
+    <div class="nav-logo" onclick="goTo('page-home')">
+      <span class="logo-text">A<sup>2</sup> Holidays</span>
+    </div>
+    <div class="nav-links">
+      <span style="color:var(--gold);font-size:0.88rem;" id="user-welcome">Welcome!</span>
+      <button class="nav-btn" onclick="goToDashboardAndBook()">+ New Booking</button>
+      <button class="nav-btn danger" onclick="logout()">Sign Out</button>
+    </div>
+  </nav>
+
+  <div id="user-notif" class="notif-bar hidden"></div>
+
+  <div class="section" style="max-width:900px;">
+    <div class="section-title">My Bookings</div>
+    <div class="section-sub">Track all your tour requests and their status.</div>
+
+    <div class="stats-grid" id="user-stats"></div>
+
+    <div class="card" style="padding:0; overflow:hidden;">
+      <div style="padding:1.2rem 1.5rem; border-bottom:1px solid var(--sand); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+        <span style="font-weight:700; color:var(--forest);">Your Tour Bookings</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Tour Place</th>
+              <th>Travel Date</th>
+              <th>Travelers</th>
+              <th>Status</th>
+              <th>Booked On</th>
+            </tr>
+          </thead>
+          <tbody id="user-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <footer><strong>A² Holidays</strong> — Your adventure awaits.</footer>
+</div>
+
+<!-- ══════ PAGE: ADMIN DASHBOARD ══════ -->
+<div id="page-admin" class="page">
+  <nav>
+    <div class="nav-logo">
+      <span class="logo-text">A<sup>2</sup> Holidays</span>
+      <span class="admin-badge-label">ADMIN</span>
+    </div>
+    <div class="nav-links">
+      <button class="nav-btn" onclick="showAdminTab('bookings')" id="tab-btn-bookings">📋 Bookings</button>
+      <button class="nav-btn" onclick="showAdminTab('users')" id="tab-btn-users">👥 Manage Users</button>
+      <button class="nav-btn" onclick="manualAdminRefresh()" title="Refresh bookings from latest data">🔄 Refresh</button>
+      <button class="nav-btn danger" onclick="logout()">Sign Out</button>
+    </div>
+  </nav>
+
+  <div id="admin-notif" class="notif-bar hidden"></div>
+
+  <!-- BOOKINGS TAB -->
+  <div id="admin-tab-bookings" class="section" style="max-width:1100px;">
+    <div class="section-title">Admin Dashboard</div>
+    <div class="section-sub">Manage all tour bookings and user requests.</div>
+
+    <div class="stats-grid" id="admin-stats"></div>
+
+    <div class="card" style="padding:0; overflow:hidden;">
+      <div class="table-controls">
+        <span style="font-weight:700; color:var(--forest); flex-shrink:0;">All Bookings</span>
+        <input class="search-input" placeholder="🔍  Search name, place, phone..." oninput="filterAdminTable(this.value)">
+        <select class="filter-select" onchange="filterAdminStatus(this.value)">
+          <option value="">All Statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="Confirmed">Confirmed</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Tour Place</th>
+              <th>Travel Date</th>
+              <th>Travelers</th>
+              <th>Status</th>
+              <th>Booked On</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- USERS TAB -->
+  <div id="admin-tab-users" class="section" style="max-width:900px; display:none;">
+    <div class="section-title">Manage Users</div>
+    <div class="section-sub">View all registered users and promote or demote admin access.</div>
+
+    <div class="card" style="padding:0; overflow:hidden;">
+      <div class="table-controls">
+        <span style="font-weight:700; color:var(--forest); flex-shrink:0;">All Users</span>
+        <input class="search-input" placeholder="🔍  Search name or email..." oninput="filterUsersTable(this.value)">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Role</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="users-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer><strong>A² Holidays Admin</strong> — Manage with care.</footer>
+</div>
+
+<!-- MAKE ADMIN CONFIRM MODAL -->
+<div id="make-admin-modal" class="modal-overlay" onclick="closeMakeAdminModal(event)">
+  <div class="modal">
+    <h3 id="make-admin-modal-title">👑 Change User Role</h3>
+    <p id="make-admin-modal-body" style="color:var(--muted);font-size:0.95rem;margin-bottom:1.5rem;line-height:1.6;"></p>
+    <div class="modal-actions">
+      <button class="btn-submit" style="flex:1;" onclick="confirmRoleChange()">✓ Confirm</button>
+      <button class="action-btn cancel-btn" style="flex:1;padding:0.6rem;font-size:0.9rem;" onclick="document.getElementById('make-admin-modal').classList.remove('show')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING DETAIL MODAL -->
+<div id="booking-modal" class="modal-overlay" onclick="closeModal(event)">
+  <div class="modal">
+    <h3>📋 Booking Details</h3>
+    <div class="modal-detail" id="modal-content"></div>
+    <div class="modal-actions">
+      <button class="action-btn confirm" style="flex:1;padding:0.6rem;" onclick="modalAction('confirm')">✓ Confirm</button>
+      <button class="action-btn cancel-btn" style="flex:1;padding:0.6rem;" onclick="modalAction('cancel')">✗ Cancel</button>
+      <button class="action-btn delete" style="flex:1;padding:0.6rem;" onclick="modalAction('delete')">🗑 Delete</button>
+    </div>
+  </div>
+</div>
+
+<script defer src="script.js"></script>
+</body>
+</html>
